@@ -13,8 +13,8 @@ class SLLoginPage {
     this.loginButton = page.locator('[data-test="login-button"]');
   }
 
-  async goto() {
-    await this.page.goto(this.url);
+  async goto(customUrl = this.url) {
+    await this.page.goto(customUrl);
   }
 
   async validateLoginPage() {

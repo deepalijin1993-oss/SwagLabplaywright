@@ -1,24 +1,17 @@
-const { test } = require('../Fixtures/test-fixtures');
+const { test, expect } = require('../Fixtures/test-fixtures');
+
+test.use({ storageState: { cookies: [], origins: [] } });
 
 test.describe('Swag Labs Product Tests', () => {
+  test('Add product to cart and verify cart badge', async ({ loginPage, productPage }) => {
+    const productName = 'Sauce Labs Backpack';
 
-    test('Validate Products page, sort low to high, and add Sauce Labs Onesie', async ({ page, loginPage, productPage }) => {
+    await loginPage.goto();
+    await loginPage.login();
 
-        // Step 1: Open Login Page
-        await page.goto('https://www.saucedemo.com/');
+    await productPage.validateProductsPage();
+    await productPage.addProductToCart(productName);
 
-        // Step 2: Login
-        await loginPage.login();
-
-        // Step 3: Validate Products Page
-        await productPage.validateProductsPage();
-
-        // Step 4: Sort Products
-        await productPage.sortLowToHigh();
-
-        // Step 5: Add Onesie to Cart
-        await productPage.addOnesieToCart();
-
-    });
-
+    await expect(productPage.cartBadge).toHaveText('1');
+  });
 });
